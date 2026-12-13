@@ -1,0 +1,316 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user role and basic display info without sensitive PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["admin", "member", "guest"] },
+        "joinedWithCode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "joinedWithCode", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist document keyed by UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global A2K62 theme, cover banner, crop parameters, and class configuration",
+      "type": "object",
+      "properties": {
+        "themeId": { "type": "string", "enum": ["pastel", "diary", "vintage", "bluesky", "yearbook"] },
+        "customBgColor": { "type": "string", "maxLength": 32 },
+        "customTextColor": { "type": "string", "maxLength": 32 },
+        "customAccentColor": { "type": "string", "maxLength": 32 },
+        "decorativeEffect": { "type": "string", "enum": ["none", "petals", "sparkles", "clouds", "paper"] },
+        "backgroundPattern": { "type": "string", "enum": ["none", "dots", "grid", "paper", "waves"] },
+        "coverUrl": { "type": "string", "maxLength": 150000 },
+        "previousCoverUrl": { "type": "string", "maxLength": 150000 },
+        "coverZoom": { "type": "number" },
+        "coverPosX": { "type": "number" },
+        "coverPosY": { "type": "number" },
+        "classGroupPhotoUrl": { "type": "string", "maxLength": 150000 },
+        "openingDate": { "type": "string", "maxLength": 32 },
+        "slogan": { "type": "string", "maxLength": 200 },
+        "allowAnonymousPosts": { "type": "boolean" },
+        "inviteCode": { "type": "string", "maxLength": 32 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["themeId", "coverUrl", "coverZoom", "coverPosX", "coverPosY", "openingDate", "allowAnonymousPosts", "updatedAt"]
+    },
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Public-safe yearbook card for an A2K62 student (PII is isolated in private subcollection)",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nickname": { "type": "string", "maxLength": 80 },
+        "birthDate": { "type": "string", "maxLength": 32 },
+        "gender": { "type": "string", "maxLength": 32 },
+        "hobbies": { "type": "string", "maxLength": 400 },
+        "dream": { "type": "string", "maxLength": 400 },
+        "favoriteQuote": { "type": "string", "maxLength": 500 },
+        "memorableStory": { "type": "string", "maxLength": 1500 },
+        "messageToClass": { "type": "string", "maxLength": 1500 },
+        "avatarUrl": { "type": "string", "maxLength": 120000 },
+        "avatarColor": { "type": "string", "maxLength": 32 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "shareContactWithMembers": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "orderIndex": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "isPublic", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MemberPrivateContact": {
+      "title": "MemberPrivateContact",
+      "description": "Isolated PII contact information (phone, email, address) for a member",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "shareWithMembers": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "shareWithMembers", "updatedAt"]
+    },
+    "SeatingChart": {
+      "title": "SeatingChart",
+      "description": "Classroom seating arrangement version for Grade 10, 11, or 12",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "number", "enum": [10, 11, 12] },
+        "versionName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rows": { "type": "number" },
+        "cols": { "type": "number" },
+        "teacherPosition": { "type": "string", "enum": ["top-left", "top-center", "top-right", "bottom-center"] },
+        "boardPosition": { "type": "string", "enum": ["top", "bottom"] },
+        "desks": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grade", "versionName", "rows", "cols", "teacherPosition", "boardPosition", "desks", "isPublic", "createdBy", "createdAt", "updatedAt"]
+    },
+    "EmotionPost": {
+      "title": "EmotionPost",
+      "description": "Diary post, letter, or confession in Góc Cảm Xúc",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "isAnonymous": { "type": "boolean" },
+        "category": { "type": "string", "enum": ["tam-su", "thu-ban-be", "tri-an-thay-co", "ky-niem", "gui-tuong-lai"] },
+        "paperStyle": { "type": "string", "enum": ["handwritten", "lined", "vintage"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "imageUrl": { "type": "string", "maxLength": 150000 },
+        "isPinned": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "reactionCounts": { "type": "object" },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "isAnonymous", "category", "paperStyle", "title", "content", "isPinned", "isPublic", "reactionCounts", "commentCount", "createdAt", "updatedAt"]
+    },
+    "CommentItem": {
+      "title": "CommentItem",
+      "description": "Comment on a post, photo, video, or timeline event",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "content", "createdAt"]
+    },
+    "PhotoAlbum": {
+      "title": "PhotoAlbum",
+      "description": "Photo album folder grouping memories",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "categoryKey": { "type": "string", "maxLength": 64 },
+        "schoolYear": { "type": "string", "enum": ["10", "11", "12", "all"] },
+        "isPublic": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "categoryKey", "schoolYear", "isPublic", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PhotoMemory": {
+      "title": "PhotoMemory",
+      "description": "Individual photo memory inside Album Thanh Xuân",
+      "type": "object",
+      "properties": {
+        "albumId": { "type": "string", "maxLength": 128 },
+        "albumCategory": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "caption": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 180000 },
+        "takenDate": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 160 },
+        "schoolYear": { "type": "string", "enum": ["10", "11", "12"] },
+        "taggedNames": { "type": "array" },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "uploaderName": { "type": "string", "maxLength": 120 },
+        "isPublic": { "type": "boolean" },
+        "reactionCounts": { "type": "object" },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["albumId", "albumCategory", "title", "imageUrl", "schoolYear", "uploadedBy", "uploaderName", "isPublic", "reactionCounts", "commentCount", "createdAt", "updatedAt"]
+    },
+    "VideoMemory": {
+      "title": "VideoMemory",
+      "description": "Uploaded or YouTube-embedded video in Thư Viện Video",
+      "type": "object",
+      "properties": {
+        "albumName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "sourceType": { "type": "string", "enum": ["youtube", "upload"] },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 150000 },
+        "recordedDate": { "type": "string", "maxLength": 32 },
+        "schoolYear": { "type": "string", "enum": ["10", "11", "12"] },
+        "eventTag": { "type": "string", "maxLength": 100 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "uploaderName": { "type": "string", "maxLength": 120 },
+        "isPublic": { "type": "boolean" },
+        "reactionCounts": { "type": "object" },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["albumName", "title", "sourceType", "videoUrl", "schoolYear", "uploadedBy", "uploaderName", "isPublic", "reactionCounts", "commentCount", "createdAt", "updatedAt"]
+    },
+    "TimelineEvent": {
+      "title": "TimelineEvent",
+      "description": "Milestone on the 3-year A2K62 timeline",
+      "type": "object",
+      "properties": {
+        "grade": { "type": "string", "enum": ["10", "11", "12"] },
+        "eventDate": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 150000 },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "participants": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "isPublic": { "type": "boolean" },
+        "reactionCounts": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grade", "eventDate", "title", "description", "createdBy", "authorName", "isPublic", "reactionCounts", "createdAt", "updatedAt"]
+    },
+    "FutureLetter": {
+      "title": "FutureLetter",
+      "description": "Time-capsule letter envelope metadata (content stored in sealed subcollection)",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "recipientType": { "type": "string", "enum": ["self", "class", "friend"] },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "openDate": { "type": "string", "maxLength": 32 },
+        "openAt": { "type": "string", "format": "date-time" },
+        "visibility": { "type": "string", "enum": ["private", "class"] },
+        "hasImage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "recipientType", "recipientName", "title", "openDate", "openAt", "visibility", "hasImage", "createdAt"]
+    },
+    "FutureLetterBody": {
+      "title": "FutureLetterBody",
+      "description": "Time-locked letter body only readable once openAt <= request.time",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "imageUrl": { "type": "string", "maxLength": 150000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "content", "createdAt"]
+    },
+    "ClassEvent": {
+      "title": "ClassEvent",
+      "description": "Announcement, birthday, reunion, or milestone on Bảng Tin & Sự Kiện",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "eventDate": { "type": "string", "maxLength": 32 },
+        "eventTime": { "type": "string", "maxLength": 32 },
+        "location": { "type": "string", "maxLength": 200 },
+        "eventType": { "type": "string", "enum": ["reunion", "birthday", "anniversary", "event", "announcement"] },
+        "isPinned": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "eventDate", "eventType", "isPinned", "isPublic", "createdBy", "authorName", "createdAt", "updatedAt"]
+    },
+    "UserFavoriteVideo": {
+      "title": "UserFavoriteVideo",
+      "description": "Per-user favorite video bookmark subcollection",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "UserAccount", "description": "User account roles and display info" },
+    "/users/{uid}/favorites/{videoId}": { "schema": "UserFavoriteVideo", "description": "User favorite videos" },
+    "/admins/{uid}": { "schema": "AdminRecord", "description": "Authorized admin UIDs" },
+    "/settings/{settingId}": { "schema": "SiteSettings", "description": "Global site theme and cover settings" },
+    "/members/{memberId}": { "schema": "MemberProfile", "description": "Public yearbook member profiles" },
+    "/members/{memberId}/private/{docId}": { "schema": "MemberPrivateContact", "description": "Isolated PII contact info" },
+    "/seatingCharts/{chartId}": { "schema": "SeatingChart", "description": "Grade 10, 11, 12 seating charts" },
+    "/posts/{postId}": { "schema": "EmotionPost", "description": "Góc Cảm Xúc posts and letters" },
+    "/posts/{postId}/comments/{commentId}": { "schema": "CommentItem", "description": "Comments on posts" },
+    "/albums/{albumId}": { "schema": "PhotoAlbum", "description": "Photo albums" },
+    "/photos/{photoId}": { "schema": "PhotoMemory", "description": "Photos in Album Thanh Xuân" },
+    "/photos/{photoId}/comments/{commentId}": { "schema": "CommentItem", "description": "Comments on photos" },
+    "/videos/{videoId}": { "schema": "VideoMemory", "description": "Videos in Thư Viện Video" },
+    "/videos/{videoId}/comments/{commentId}": { "schema": "CommentItem", "description": "Comments on videos" },
+    "/timelineEvents/{eventId}": { "schema": "TimelineEvent", "description": "3-year youth timeline milestones" },
+    "/timelineEvents/{eventId}/comments/{commentId}": { "schema": "CommentItem", "description": "Comments on timeline milestones" },
+    "/futureLetters/{letterId}": { "schema": "FutureLetter", "description": "Future time-capsule envelopes" },
+    "/futureLetters/{letterId}/body/{bodyId}": { "schema": "FutureLetterBody", "description": "Server time-locked letter content" },
+    "/classEvents/{eventId}": { "schema": "ClassEvent", "description": "Class bulletin board and calendar events" }
+  }
+}

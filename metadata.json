@@ -1,0 +1,6 @@
+{
+  "name": "A2K62 – THANH XUÂN CỦA CHÚNG TA",
+  "description": "Sổ lưu bút điện tử và không gian lưu giữ kỷ niệm ba năm THPT của tập thể lớp A2K62 – Ba năm thanh xuân, Một đời thương nhớ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
